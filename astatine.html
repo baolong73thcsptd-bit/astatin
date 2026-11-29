@@ -1,0 +1,1414 @@
+<!DOCTYPE html>
+<html lang="vi" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Astatine (At - 85) | Nguyên Tố Halogen Nặng Nhất & Phòng Thí Nghiệm 2D</title>
+    <!-- Tải Tailwind CSS qua CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Tải Google Fonts: Inter & JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+    <!-- Tải Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    },
+                    colors: {
+                        obsidian: '#070b14',
+                        halogen: {
+                            DEFAULT: '#38bdf8',
+                            glow: '#7dd3fc',
+                            indigo: '#818cf8',
+                        },
+                        radiant: {
+                            DEFAULT: '#a855f7',
+                            bright: '#c084fc',
+                        },
+                        slate: {
+                            850: '#101828',
+                            900: '#0c1322',
+                            950: '#070b14',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Hiệu ứng kính mờ tinh tế & đường viền vi mảnh */
+        .glass-card {
+            background: rgba(12, 19, 34, 0.78);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border: 1px solid rgba(148, 163, 184, 0.14);
+        }
+        .glass-card-accent {
+            background: linear-gradient(160deg, rgba(168, 85, 247, 0.09), rgba(12, 19, 34, 0.88) 45%, rgba(56, 189, 248, 0.07));
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(192, 132, 252, 0.28);
+        }
+    </style>
+</head>
+<body class="bg-obsidian text-slate-200 font-sans antialiased selection:bg-radiant selection:text-white">
+
+    <!-- 1. Thanh điều hướng cố định (Navbar) -->
+    <header class="sticky top-0 z-50 bg-obsidian/85 backdrop-blur-md border-b border-slate-800/80">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <!-- Huy hiệu 85 At — Astatine -->
+                <a href="#overview" class="flex items-center gap-3 group">
+                    <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-radiant/30 via-halogen-indigo/20 to-halogen/20 border border-radiant-bright/60 flex flex-col items-center justify-center shadow-[0_0_18px_rgba(168,85,247,0.32)] group-hover:border-halogen-glow transition-all">
+                        <span class="text-[10px] font-mono leading-none text-halogen-glow font-bold">85</span>
+                        <span class="text-base font-extrabold leading-tight text-white">At</span>
+                    </div>
+                    <div>
+                        <span class="font-bold text-base sm:text-lg tracking-tight bg-clip-text text-transparent bg-gradient-to-r from-radiant-bright via-white to-halogen-glow block leading-none">
+                            85 At — Astatine
+                        </span>
+                        <span class="text-xs text-slate-400 font-medium">Halogen nặng nhất • Nhóm 17 (VIIA)</span>
+                    </div>
+                </a>
+
+                <!-- Liên kết điều hướng mượt Desktop -->
+                <nav class="hidden md:flex items-center space-x-1">
+                    <a href="#overview" class="px-3 py-2 rounded-lg text-sm font-medium text-slate-300 hover:text-halogen-glow hover:bg-slate-900/80 transition-all">Tổng quan</a>
+                    <a href="#atom" class="px-3 py-2 rounded-lg text-sm font-medium text-slate-300 hover:text-radiant-bright hover:bg-slate-900/80 transition-all">Mô hình nguyên tử</a>
+                    <a href="#lab" class="px-3 py-2 rounded-lg text-sm font-medium text-halogen-glow hover:text-white bg-halogen/10 border border-halogen/30 transition-all flex items-center gap-1.5">
+                        <i data-lucide="flask-conical" class="w-4 h-4 text-halogen"></i> Phòng thí nghiệm
+                    </a>
+                    <a href="#properties" class="px-3 py-2 rounded-lg text-sm font-medium text-slate-300 hover:text-radiant-bright hover:bg-slate-900/80 transition-all">Tính chất &amp; Ứng dụng</a>
+                </nav>
+
+                <!-- Nút mở Menu Mobile -->
+                <button id="mobile-menu-btn" type="button" class="md:hidden p-2 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800/80 focus:outline-none" aria-label="Mở menu điều hướng">
+                    <i data-lucide="menu" class="w-6 h-6"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Menu Mobile Dropdown -->
+        <div id="mobile-menu" class="hidden md:hidden bg-slate-900/95 backdrop-blur border-b border-slate-800 px-4 pt-2 pb-4 space-y-1">
+            <a href="#overview" class="mobile-link block px-3 py-2.5 rounded-lg text-base font-medium text-slate-200 hover:bg-slate-800 hover:text-halogen-glow">Tổng quan</a>
+            <a href="#atom" class="mobile-link block px-3 py-2.5 rounded-lg text-base font-medium text-slate-200 hover:bg-slate-800 hover:text-radiant-bright">Mô hình nguyên tử</a>
+            <a href="#lab" class="mobile-link block px-3 py-2.5 rounded-lg text-base font-medium text-halogen-glow hover:bg-slate-800">Phòng thí nghiệm</a>
+            <a href="#properties" class="mobile-link block px-3 py-2.5 rounded-lg text-base font-medium text-slate-200 hover:bg-slate-800 hover:text-radiant-bright">Tính chất &amp; Ứng dụng</a>
+        </div>
+    </header>
+
+    <!-- 2. Phần Hero & Tổng quan (#overview) -->
+    <section id="overview" class="relative pt-10 pb-16 lg:pt-16 lg:pb-24 overflow-hidden">
+        <!-- Quầng sáng nền tím phóng xạ & xanh lam halogen -->
+        <div class="absolute top-0 right-1/4 w-[520px] h-[520px] bg-radiant/12 rounded-full blur-3xl -z-10"></div>
+        <div class="absolute bottom-0 left-10 w-[440px] h-[440px] bg-halogen/12 rounded-full blur-3xl -z-10"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+
+                <!-- Cột trái: Lịch sử khám phá & mô tả nguyên tố -->
+                <div class="lg:col-span-7 space-y-6">
+                    <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full glass-card border-radiant-bright/40 text-radiant-bright text-xs font-semibold uppercase tracking-wider shadow-[0_0_20px_rgba(168,85,247,0.18)]">
+                        <span class="w-2 h-2 rounded-full bg-radiant-bright animate-pulse"></span>
+                        Khám phá 1940 • Đại học California, Berkeley • Hy Lạp: astatos ("không bền")
+                    </div>
+
+                    <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-white leading-tight">
+                        Astatine <span class="text-transparent bg-clip-text bg-gradient-to-r from-radiant-bright via-halogen-indigo to-halogen-glow">(At)</span>
+                    </h1>
+
+                    <p class="text-base sm:text-lg text-slate-300 leading-relaxed">
+                        <strong class="text-white">Astatine</strong> (ký hiệu <strong class="text-radiant-bright font-mono">At</strong>, số hiệu nguyên tử <strong class="text-halogen-glow font-mono">85</strong>) được tổng hợp và xác nhận lần đầu vào năm <strong class="text-white font-mono">1940</strong> bởi <strong class="text-white">Dale R. Corson</strong>, <strong class="text-white">Kenneth Ross MacKenzie</strong> và <strong class="text-white">Emilio Segrè</strong> tại <strong class="text-halogen-glow">Đại học California, Berkeley</strong> bằng cách bắn phá hạt alpha vào bia Bismuth-209 trong máy gia tốc cyclotron. Tên gọi xuất phát từ tiếng Hy Lạp <em class="text-radiant-bright">astatos</em> nghĩa là <strong>"không bền / bất ổn"</strong>.
+                    </p>
+
+                    <p class="text-sm sm:text-base text-slate-400 leading-relaxed">
+                        Đây là <strong class="text-white">nguyên tố halogen nặng nhất</strong> và là <strong class="text-radiant-bright">nguyên tố tự nhiên hiếm nhất trên Trái Đất</strong>: tổng lượng Astatine tồn tại trong toàn bộ lớp vỏ Trái Đất tại mọi thời điểm chỉ ước tính khoảng <strong class="text-halogen-glow">vài chục gram</strong> do các đồng vị của nó phân rã phóng xạ liên tục và chỉ được sinh ra thoáng qua trong tự nhiên.
+                    </p>
+
+                    <!-- 3 Thẻ tóm tắt nhanh -->
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-4 pt-2">
+                        <div class="glass-card rounded-2xl p-4 hover:border-radiant-bright/45 transition-colors">
+                            <div class="text-xs text-slate-400 mb-1">Độ hiếm tự nhiên</div>
+                            <div class="text-sm sm:text-base font-bold text-radiant-bright">Vài chục gram toàn vỏ</div>
+                            <div class="text-[11px] text-slate-500 mt-0.5">Nguyên tố tự nhiên hiếm nhất</div>
+                        </div>
+                        <div class="glass-card rounded-2xl p-4 hover:border-halogen/45 transition-colors">
+                            <div class="text-xs text-slate-400 mb-1">Đồng vị đặc trưng ²¹⁰At</div>
+                            <div class="font-mono text-sm sm:text-base font-bold text-halogen-glow">T₁/₂ ≈ 8.1 giờ</div>
+                            <div class="text-[11px] text-slate-500 mt-0.5">Bắt electron (EC) &amp; phân rã α</div>
+                        </div>
+                        <div class="glass-card rounded-2xl p-4 hover:border-halogen-indigo/45 transition-colors">
+                            <div class="text-xs text-slate-400 mb-1">Độ âm điện (Pauling)</div>
+                            <div class="font-mono text-sm sm:text-base font-bold text-halogen-indigo">~2.2</div>
+                            <div class="text-[11px] text-slate-500 mt-0.5">Á kim / Halogen nặng nhất</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Cột phải: Ô nguyên tố chuẩn 85 At & Bảng 8 thông số lý - hóa -->
+                <div class="lg:col-span-5">
+                    <div class="glass-card-accent rounded-3xl p-6 sm:p-7 shadow-[0_0_45px_rgba(168,85,247,0.16)] relative overflow-hidden">
+                        <div class="absolute top-0 inset-x-0 h-1 bg-gradient-to-r from-radiant via-halogen-indigo to-halogen-glow"></div>
+
+                        <!-- Ô nguyên tố chuẩn bảng tuần hoàn 85 At -->
+                        <div class="flex items-center justify-between bg-obsidian/90 border border-radiant-bright/35 rounded-2xl p-5 mb-5 relative overflow-hidden">
+                            <div class="absolute -right-8 -bottom-8 w-36 h-36 bg-gradient-to-tl from-radiant/25 via-halogen/20 to-transparent rounded-full blur-2xl"></div>
+                            <div>
+                                <div class="flex items-center gap-2">
+                                    <span class="text-sm font-mono font-bold text-halogen-glow">85</span>
+                                    <span class="text-[11px] font-medium px-2 py-0.5 rounded bg-radiant/15 text-radiant-bright border border-radiant/30">Halogen nặng nhất</span>
+                                </div>
+                                <span class="text-6xl font-black tracking-tighter text-transparent bg-clip-text bg-gradient-to-br from-white via-radiant-bright to-halogen-glow block my-1 drop-shadow-[0_0_14px_rgba(192,132,252,0.45)]">At</span>
+                                <span class="text-sm font-semibold text-white block">Astatine</span>
+                                <span class="text-xs font-mono text-slate-400">Số hiệu nguyên tử: 85</span>
+                            </div>
+                            <div class="text-right space-y-0.5 font-mono text-xs sm:text-sm text-slate-400 relative z-10">
+                                <div class="text-lg sm:text-xl font-bold text-white mb-1">~210 u</div>
+                                <div>2</div>
+                                <div>8</div>
+                                <div>18</div>
+                                <div>32</div>
+                                <div>18</div>
+                                <div class="text-radiant-bright font-bold">7</div>
+                            </div>
+                        </div>
+
+                        <!-- Bảng 8 thông số lý - hóa trọng tâm -->
+                        <h3 class="text-xs font-bold uppercase tracking-wider text-halogen-glow mb-2.5 flex items-center gap-2">
+                            <i data-lucide="sliders-horizontal" class="w-4 h-4"></i>
+                            8 Thông số lý – hóa trọng tâm
+                        </h3>
+
+                        <div class="divide-y divide-slate-800/80 text-xs sm:text-sm">
+                            <div class="py-2 flex justify-between items-center gap-2">
+                                <span class="text-slate-400">1. Nguyên tử khối chuẩn</span>
+                                <span class="font-mono font-bold text-white">~210 u</span>
+                            </div>
+                            <div class="py-2 flex justify-between items-center gap-2">
+                                <span class="text-slate-400">2. Cấu hình electron</span>
+                                <span class="font-mono text-xs font-semibold text-halogen-glow">[Xe] 4f¹⁴ 5d¹⁰ 6s² 6p⁵</span>
+                            </div>
+                            <div class="py-2 flex justify-between items-center gap-2">
+                                <span class="text-slate-400">3. Nhóm &amp; Chu kỳ</span>
+                                <span class="font-semibold text-slate-200">Nhóm 17 Halogen • Chu kỳ 6</span>
+                            </div>
+                            <div class="py-2 flex justify-between items-center gap-2">
+                                <span class="text-slate-400">4. Đồng vị đặc trưng</span>
+                                <span class="font-mono font-semibold text-radiant-bright">²¹⁰At (T₁/₂ ≈ 8.1 giờ)</span>
+                            </div>
+                            <div class="py-2 flex justify-between items-center gap-2">
+                                <span class="text-slate-400">5. Nhiệt độ nóng chảy ước tính</span>
+                                <span class="font-mono font-semibold text-amber-300">~302 °C</span>
+                            </div>
+                            <div class="py-2 flex justify-between items-center gap-2">
+                                <span class="text-slate-400">6. Nhiệt độ sôi ước tính</span>
+                                <span class="font-mono font-semibold text-amber-300">~337 °C</span>
+                            </div>
+                            <div class="py-2 flex justify-between items-center gap-2">
+                                <span class="text-slate-400">7. Tính chất đặc trưng</span>
+                                <span class="font-semibold text-halogen-indigo">Á kim / Halogen nặng (χ ≈ 2.2)</span>
+                            </div>
+                            <div class="py-2 flex justify-between items-center gap-2">
+                                <span class="text-slate-400">8. Nguồn gốc tự nhiên</span>
+                                <span class="text-right text-slate-300 text-xs">Chuỗi U / Th &amp; phân hạch tự phát, rất hiếm</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. Mô hình nguyên tử Bohr 2D tương tác & Phân rã / Bắt electron (#atom) -->
+    <section id="atom" class="py-16 bg-slate-900/45 border-y border-slate-800/80">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="max-w-3xl mb-10">
+                <span class="text-radiant-bright font-mono text-xs font-bold uppercase tracking-widest">Mô hình nguyên tử Bohr 2D tương tác</span>
+                <h2 class="text-3xl sm:text-4xl font-bold text-white mt-1">Cấu Trúc Nguyên Tử Astatine (<sup>210</sup>At) &amp; Chuyển Hóa Hạt Nhân</h2>
+                <p class="text-slate-400 mt-3 text-sm sm:text-base">
+                    Mô phỏng hạt nhân <strong class="text-radiant-bright font-mono">²¹⁰At</strong> gồm <strong class="text-rose-400">85 proton</strong> và <strong class="text-slate-300">125 neutron</strong> cùng <strong class="text-halogen-glow">85 electron</strong> chuyển động trên 6 lớp vỏ (<span class="font-mono text-white">2, 8, 18, 32, 18, 7</span>). Nhấp vào từng lớp vỏ (Lớp 1 đến Lớp 6) để xem phân lớp và vai trò hóa học, hoặc kích hoạt mô phỏng phân rã <strong class="text-radiant-bright">Bắt electron (EC → ²¹⁰Po)</strong> hoặc <strong class="text-halogen-glow">Phân rã α (α → ²⁰⁶Bi)</strong>.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                <!-- Khung Canvas nguyên tử 2D -->
+                <div class="lg:col-span-7 glass-card rounded-3xl p-4 sm:p-6 shadow-xl relative">
+                    <div id="atom-canvas-wrapper" class="w-full aspect-square max-h-[500px] mx-auto relative">
+                        <canvas id="atomCanvas" class="w-full h-full block rounded-2xl cursor-pointer"></canvas>
+
+                        <!-- Nhãn trạng thái tức thì trên góc Canvas -->
+                        <div class="absolute top-3 left-3 right-3 sm:right-auto bg-obsidian/90 backdrop-blur border border-radiant-bright/35 rounded-xl px-3.5 py-2 text-xs pointer-events-none">
+                            <div class="font-bold text-radiant-bright" id="atom-status-title">Hạt nhân ban đầu ²¹⁰At (85 p⁺, 125 n⁰) • 85 e⁻</div>
+                            <div class="text-slate-300 mt-0.5" id="atom-status-desc">6 lớp vỏ: K(2), L(8), M(18), N(32), O(18), P(7)</div>
+                        </div>
+                    </div>
+
+                    <!-- Thanh điều khiển: Tạm dừng/Tiếp tục, Tốc độ quay, Nút phân rã EC & Alpha, Đặt lại -->
+                    <div class="mt-4 pt-4 border-t border-slate-800/80 space-y-3">
+                        <div class="flex flex-wrap items-center justify-between gap-3">
+                            <div class="flex flex-wrap items-center gap-2">
+                                <button id="toggleAtomAnimBtn" type="button" class="px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 font-medium text-xs sm:text-sm flex items-center gap-1.5 transition-colors">
+                                    <i data-lucide="pause" class="w-4 h-4"></i>
+                                    <span>Tạm dừng</span>
+                                </button>
+                                <button id="resetAtomBtn" type="button" class="px-3.5 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-700 text-slate-300 font-medium text-xs sm:text-sm flex items-center gap-1.5 transition-colors">
+                                    <i data-lucide="rotate-ccw" class="w-4 h-4"></i>
+                                    <span>Đặt lại ²¹⁰At</span>
+                                </button>
+                            </div>
+
+                            <!-- Thanh trượt tốc độ quay -->
+                            <div class="flex items-center gap-2 text-xs text-slate-400">
+                                <label for="atomSpeedRange" class="font-medium">Tốc độ quay:</label>
+                                <input id="atomSpeedRange" type="range" min="0.2" max="2.5" step="0.1" value="1" class="w-20 sm:w-24 accent-radiant cursor-pointer">
+                                <span id="atomSpeedValue" class="font-mono text-radiant-bright w-8">1.0x</span>
+                            </div>
+                        </div>
+
+                        <!-- 2 Nút mô phỏng phân rã đặc trưng của 210At -->
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                            <button id="decayEcBtn" type="button" class="px-4 py-2.5 rounded-xl bg-gradient-to-r from-radiant to-halogen-indigo hover:brightness-110 text-white font-bold text-xs sm:text-sm flex items-center justify-center gap-2 transition-all shadow-[0_0_20px_rgba(168,85,247,0.32)]">
+                                <i data-lucide="arrow-down-right" class="w-4 h-4"></i>
+                                <span>Bắt electron (EC → ²¹⁰Po)</span>
+                            </button>
+                            <button id="decayAlphaBtn" type="button" class="px-4 py-2.5 rounded-xl bg-gradient-to-r from-halogen-indigo to-halogen hover:brightness-110 text-slate-950 font-extrabold text-xs sm:text-sm flex items-center justify-center gap-2 transition-all shadow-[0_0_20px_rgba(56,189,248,0.32)]">
+                                <i data-lucide="zap" class="w-4 h-4"></i>
+                                <span>Phân rã α (α → ²⁰⁶Bi)</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Cột phải: Thông tin hạt nhân & 6 lớp vỏ (Lớp 1 đến Lớp 6) -->
+                <div class="lg:col-span-5 space-y-5">
+                    <!-- Thẻ Hạt nhân -->
+                    <div class="glass-card rounded-2xl p-5">
+                        <div class="flex items-center justify-between mb-3">
+                            <h3 class="text-base font-bold text-white flex items-center gap-2">
+                                <span class="w-3 h-3 rounded-full bg-gradient-to-r from-radiant-bright to-halogen-glow"></span>
+                                <span id="nucleus-title-card">Hạt nhân ²¹⁰At</span>
+                            </h3>
+                            <span id="nucleus-formula-badge" class="text-[11px] font-mono px-2.5 py-0.5 rounded bg-radiant/15 text-radiant-bright border border-radiant/35">85p⁺ • 125n⁰</span>
+                        </div>
+                        <div class="grid grid-cols-2 gap-3">
+                            <div class="bg-obsidian/90 rounded-xl p-3 border border-rose-500/20">
+                                <div class="text-xs text-slate-400">Số Proton (p⁺)</div>
+                                <div id="proton-stat" class="text-2xl font-mono font-bold text-rose-400 mt-0.5">85</div>
+                                <div id="proton-note" class="text-[11px] text-slate-500">Điện tích hạt nhân +85</div>
+                            </div>
+                            <div class="bg-obsidian/90 rounded-xl p-3 border border-slate-700/60">
+                                <div class="text-xs text-slate-400">Số Neutron (n⁰)</div>
+                                <div id="neutron-stat" class="text-2xl font-mono font-bold text-slate-200 mt-0.5">125</div>
+                                <div id="neutron-note" class="text-[11px] text-slate-500">Số khối A = 210</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Danh sách 6 lớp vỏ tương tác (Lớp 1 đến Lớp 6) -->
+                    <div class="glass-card rounded-2xl p-5">
+                        <div class="flex items-center justify-between mb-3">
+                            <h3 class="text-base font-bold text-white">6 Lớp Vỏ Electron (Lớp 1 – Lớp 6)</h3>
+                            <span class="text-xs text-slate-400">Nhấp chọn lớp</span>
+                        </div>
+                        <div id="shell-selector-grid" class="grid grid-cols-2 sm:grid-cols-3 gap-2">
+                            <!-- Render bằng JS -->
+                        </div>
+
+                        <!-- Khung chi tiết số electron, phân lớp & vai trò hóa học -->
+                        <div id="shell-detail-box" class="mt-4 p-3.5 rounded-xl bg-obsidian/90 border border-radiant-bright/30 text-xs text-slate-300 leading-relaxed">
+                            <strong class="text-radiant-bright block mb-1">Lớp 6 (Lớp P • Ngoài cùng) — 7 electron (<span class="font-mono">6s² 6p⁵</span>):</strong>
+                            Lớp hóa trị đặc trưng của halogen với 7 electron ngoài cùng, thiếu 1 electron để đạt cấu hình khí hiếm Radon ([Rn]). Tuy nhiên, do bán kính lớn và hiệu ứng tương đối tính mạnh, At có độ âm điện thấp (~2.2) và xu hướng thể hiện tính á kim / hóa trị dương cao hơn so với Iốt.
+                        </div>
+                    </div>
+
+                    <!-- Thông báo sự kiện phân rã tức thì -->
+                    <div id="decay-event-banner" class="glass-card rounded-2xl p-4 border-halogen/30 text-xs text-slate-300 leading-relaxed">
+                        <strong class="text-halogen-glow block mb-1">Cơ chế chuyển hóa của ²¹⁰At:</strong>
+                        Đồng vị <span class="font-mono text-white">²¹⁰At</span> chủ yếu phân rã qua <strong class="text-radiant-bright">Bắt electron (EC, ~99.8%)</strong> thành <span class="font-mono text-radiant-bright">²¹⁰Po</span> (sau đó ²¹⁰Po tiếp tục phân rã α với T₁/₂ = 138.4 ngày), và một nhánh nhỏ (~0.2%) <strong class="text-halogen-glow">Phân rã α</strong> trực tiếp thành <span class="font-mono text-halogen-glow">²⁰⁶Bi</span>.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. Phòng thí nghiệm ảo 2D tương tác (#lab) với 2 chế độ chuyển đổi -->
+    <section id="lab" class="py-16 relative overflow-hidden">
+        <div class="absolute inset-0 bg-[radial-gradient(ellipse_at_center,_var(--tw-gradient-stops))] from-radiant/10 via-obsidian to-obsidian -z-10"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col lg:flex-row lg:items-end justify-between mb-8 gap-4">
+                <div class="max-w-2xl">
+                    <span class="text-halogen-glow font-mono text-xs font-bold uppercase tracking-widest">Phòng thí nghiệm mô phỏng vi lượng 2D</span>
+                    <h2 class="text-3xl sm:text-4xl font-bold text-white mt-1">Phòng Thí Nghiệm Ảo Astatine</h2>
+                    <p class="text-slate-400 mt-2 text-sm sm:text-base">
+                        Khám phá động học phân rã nhanh của <span class="font-mono text-radiant-bright">²¹⁰At</span> và đặc điểm hóa học vi lượng của halogen nặng nhất.
+                    </p>
+                </div>
+
+                <!-- Bộ chuyển đổi 2 chế độ thí nghiệm -->
+                <div class="inline-flex flex-wrap p-1.5 rounded-2xl glass-card self-start lg:self-auto gap-1">
+                    <button id="tabDecayModeBtn" type="button" class="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-gradient-to-r from-radiant to-halogen-indigo text-white shadow-md transition-all flex items-center gap-2">
+                        <i data-lucide="timer" class="w-4 h-4"></i>
+                        <span>1. Phân rã nhanh &amp; Hoạt độ (²¹⁰At)</span>
+                    </button>
+                    <button id="tabChemModeBtn" type="button" class="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold text-slate-400 hover:text-white transition-all flex items-center gap-2">
+                        <i data-lucide="test-tube-2" class="w-4 h-4"></i>
+                        <span>2. Hóa học Halogen nặng &amp; At–X</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- CHẾ ĐỘ 1: PHÂN RÃ NHANH & HOẠT ĐỘ PHÓNG XẠ (210At, T1/2 ≈ 8.1 GIỜ) -->
+            <div id="mode-decay-panel" class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
+                <!-- Khung Canvas mật độ hạt nhân 210At & sản phẩm phân rã (210Po / 206Bi) -->
+                <div class="lg:col-span-7 glass-card rounded-3xl p-4 sm:p-6 shadow-2xl flex flex-col justify-between">
+                    <div id="decay-sim-wrapper" class="w-full aspect-[4/3] max-h-[430px] mx-auto relative">
+                        <canvas id="decaySimCanvas" class="w-full h-full block rounded-2xl"></canvas>
+
+                        <!-- Nhãn chú thích hạt nhân trên Canvas -->
+                        <div class="absolute top-3 left-3 bg-obsidian/90 backdrop-blur border border-slate-700/80 rounded-xl px-3.5 py-2 text-xs flex flex-wrap items-center gap-3 pointer-events-none">
+                            <span class="inline-flex items-center gap-1.5 text-radiant-bright font-semibold">
+                                <span class="w-2.5 h-2.5 rounded-full bg-radiant-bright"></span> ²¹⁰At còn lại
+                            </span>
+                            <span class="inline-flex items-center gap-1.5 text-halogen-glow font-semibold">
+                                <span class="w-2.5 h-2.5 rounded-full bg-halogen"></span> Sản phẩm (²¹⁰Po / ²⁰⁶Bi)
+                            </span>
+                        </div>
+                    </div>
+
+                    <!-- Thanh trượt thời gian 0 đến 32.4 giờ (0 đến 4 chu kỳ bán rã) -->
+                    <div class="mt-4 pt-4 border-t border-slate-800/80 space-y-2.5">
+                        <div class="flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm">
+                            <label for="timeHoursSlider" class="font-semibold text-slate-200">
+                                Thời gian thí nghiệm (T₁/₂ ≈ 8.1 giờ):
+                            </label>
+                            <span id="timeElapsedReadout" class="font-mono font-bold text-halogen-glow">8.1 giờ (1.0 T₁/₂)</span>
+                        </div>
+                        <input id="timeHoursSlider" type="range" min="0" max="32.4" step="0.1" value="8.1" class="w-full accent-radiant cursor-pointer h-2 bg-slate-800 rounded-lg">
+                        <div class="flex justify-between text-[11px] font-mono text-slate-500">
+                            <span>0.0h (0 T₁/₂)</span>
+                            <span>8.1h (1 T₁/₂)</span>
+                            <span>16.2h (2 T₁/₂)</span>
+                            <span>24.3h (3 T₁/₂)</span>
+                            <span>32.4h (4 T₁/₂)</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Cột phải: Các chỉ số % còn lại, % đã phân rã, thời gian & lưu ý phân hủy bức xạ -->
+                <div class="lg:col-span-5 glass-card rounded-3xl p-6 sm:p-8 flex flex-col justify-between space-y-5">
+                    <div class="space-y-4">
+                        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-lg bg-radiant/15 border border-radiant/35 text-radiant-bright text-xs font-mono font-bold">
+                            ĐỘNG HỌC PHÂN RÃ NHANH • T₁/₂ ≈ 8.1 GIỜ
+                        </div>
+
+                        <h3 class="text-xl font-bold text-white">Chỉ Số Phân Rã &amp; Hoạt Độ Vi Lượng</h3>
+
+                        <div class="grid grid-cols-2 gap-3">
+                            <div class="bg-obsidian/90 border border-radiant-bright/30 rounded-2xl p-4">
+                                <div class="text-xs text-slate-400">²¹⁰At còn lại</div>
+                                <div id="stat-rem-pct" class="text-2xl font-mono font-bold text-radiant-bright mt-1">50.0%</div>
+                                <div class="text-[11px] text-slate-500 mt-0.5">Giảm một nửa sau ~8.1h</div>
+                            </div>
+                            <div class="bg-obsidian/90 border border-halogen/30 rounded-2xl p-4">
+                                <div class="text-xs text-slate-400">²¹⁰At đã phân rã</div>
+                                <div id="stat-dec-pct" class="text-2xl font-mono font-bold text-halogen-glow mt-1">50.0%</div>
+                                <div class="text-[11px] text-slate-500 mt-0.5">Chuyển hóa thành ²¹⁰Po / ²⁰⁶Bi</div>
+                            </div>
+                        </div>
+
+                        <div class="bg-obsidian/90 border border-slate-800 rounded-2xl p-4 space-y-1.5 text-xs sm:text-sm">
+                            <div class="flex justify-between">
+                                <span class="text-slate-400">Thời gian đã trôi qua:</span>
+                                <span id="stat-time-text" class="font-mono font-bold text-white">8.10 giờ</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="text-slate-400">Chu kỳ bán rã tương đương:</span>
+                                <span id="stat-cycles-text" class="font-mono font-semibold text-halogen-indigo">1.00 T₁/₂</span>
+                            </div>
+                        </div>
+
+                        <!-- Lưu ý nhiệt độ / bức xạ / phân hủy bức xạ (radiolysis) ở quy mô vi lượng -->
+                        <div class="bg-amber-950/25 border border-amber-400/35 rounded-2xl p-4 text-xs text-slate-300 leading-relaxed space-y-1.5">
+                            <div class="font-bold text-amber-300 flex items-center gap-1.5">
+                                <i data-lucide="alert-circle" class="w-4 h-4"></i>
+                                Lưu ý bức xạ &amp; sự phân hủy bức xạ (Radiolysis)
+                            </div>
+                            <p>
+                                Vì chu kỳ bán rã chỉ ~8.1 giờ, <strong class="text-white">²¹⁰At</strong> có hoạt độ riêng rất cao. Khi làm thí nghiệm hóa học ở <strong class="text-halogen-glow">quy mô vi lượng</strong> (vết / sub-nanogram đến microgram), bức xạ alpha và tia X/gamma thứ cấp gây <strong>phân hủy bức xạ (radiolysis)</strong> dung môi (như tạo gốc tự do, peoxit trong nước hoặc dung môi hữu cơ), làm biến đổi bất ngờ trạng thái oxi hóa của Astatine nếu không kiểm soát chặt chẽ. Ở quy mô vi lượng cực nhỏ, nhiệt lượng tỏa ra từ riêng mẫu vết không làm sôi dung dịch, nhưng mật độ ion hóa cục bộ vẫn đủ gây phân hủy hóa học quanh nguyên tử At.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- CHẾ ĐỘ 2: HÓA HỌC HALOGEN NẶNG & LIÊN KẾT At–X -->
+            <div id="mode-chem-panel" class="hidden grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
+                <!-- Khung Canvas mô phỏng tương tác hóa học vi lượng At -->
+                <div class="lg:col-span-7 glass-card rounded-3xl p-4 sm:p-6 shadow-2xl flex flex-col justify-between">
+                    <div id="chem-sim-wrapper" class="w-full aspect-[4/3] max-h-[430px] mx-auto relative">
+                        <canvas id="chemSimCanvas" class="w-full h-full block rounded-2xl"></canvas>
+
+                        <div class="absolute top-3 left-3 bg-obsidian/90 backdrop-blur border border-slate-700/80 rounded-xl px-3.5 py-2 text-xs pointer-events-none">
+                            <div class="text-slate-400">Quy mô mẫu thực tế: <strong class="text-halogen-glow font-mono">Quy mô vết (ng – µg)</strong></div>
+                            <div class="text-slate-300 mt-0.5">Môi trường hiện tại: <strong id="chem-env-badge" class="text-radiant-bright">Khử về At⁻</strong></div>
+                        </div>
+                    </div>
+
+                    <!-- 3 Nút chọn môi trường / thuốc thử mô phỏng -->
+                    <div class="mt-4 pt-4 border-t border-slate-800/80">
+                        <div class="text-xs font-semibold uppercase tracking-wider text-slate-400 mb-2.5">Chọn môi trường / thuốc thử mô phỏng:</div>
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+                            <button type="button" data-env="reduce" class="chem-env-btn px-3.5 py-2.5 rounded-xl bg-radiant/20 border border-radiant-bright text-left transition-all">
+                                <div class="text-xs font-bold text-white">Khử về At⁻</div>
+                                <div class="text-[11px] text-radiant-bright">Trạng thái oxi hóa -1</div>
+                            </button>
+                            <button type="button" data-env="oxidize" class="chem-env-btn px-3.5 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-800 text-left transition-all">
+                                <div class="text-xs font-bold text-slate-200">Oxy hóa lên At⁺ / AtO₃⁻</div>
+                                <div class="text-[11px] text-slate-400">Trạng thái dương +1 / +5</div>
+                            </button>
+                            <button type="button" data-env="organic" class="chem-env-btn px-3.5 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-800 text-left transition-all">
+                                <div class="text-xs font-bold text-slate-200">Tạo liên kết hữu cơ Ar–At</div>
+                                <div class="text-[11px] text-slate-400">Astatination (Hóa phóng xạ)</div>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Cột phải: Trạng thái oxi hóa, xu hướng á kim & giải thích thực tế phòng thí nghiệm -->
+                <div class="lg:col-span-5 glass-card rounded-3xl p-6 sm:p-8 flex flex-col justify-between space-y-5">
+                    <div class="space-y-4">
+                        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-lg bg-halogen/15 border border-halogen/35 text-halogen-glow text-xs font-mono font-bold">
+                            HÓA HỌC VI LƯỢNG (TRACE CHEMISTRY)
+                        </div>
+
+                        <h3 id="chem-heading" class="text-xl font-bold text-white">Môi Trường Khử: Hình Thành Ion Astatua (At⁻)</h3>
+
+                        <div class="bg-obsidian/90 border border-slate-800 rounded-2xl p-4 space-y-2 text-xs sm:text-sm">
+                            <div class="flex justify-between">
+                                <span class="text-slate-400">Trạng thái oxi hóa:</span>
+                                <span id="chem-ox-state" class="font-mono font-bold text-radiant-bright">-1 (Ion At⁻)</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="text-slate-400">Dạng mô phỏng tiêu biểu:</span>
+                                <span id="chem-species" class="font-mono font-semibold text-white">At⁻ (tương tự I⁻)</span>
+                            </div>
+                        </div>
+
+                        <p id="chem-description" class="text-sm text-slate-300 leading-relaxed">
+                            Trong dung dịch có chất khử (như SO₂ hoặc tác nhân khử phù hợp), Astatine tồn tại ở dạng anion <span class="font-mono text-radiant-bright">At⁻</span> tương tự ion iođua <span class="font-mono text-slate-200">I⁻</span>, có thể đồng kết tủa với các muối bạc/thủy ngân khó tan ở quy mô vết. Tuy nhiên, Astatine không bao giờ tạo khối tinh thể lớn như Iốt (I₂) vì các đồng vị của nó phân rã nhanh và chỉ có mặt ở nồng độ cực loãng.
+                        </p>
+
+                        <div class="bg-slate-900/90 border border-halogen-indigo/30 rounded-2xl p-4 text-xs text-slate-300 leading-relaxed">
+                            <strong class="text-halogen-indigo block mb-1">Xu hướng halogen nặng &amp; thực tế phòng thí nghiệm:</strong>
+                            Hóa học của At gần với Iốt (I) nhưng thể hiện <strong class="text-white">xu hướng kim loại / á kim rõ hơn</strong> (dễ bị oxy hóa lên các dạng dương hơn và tạo liên kết phân cực mạnh hơn). Trong thực tế, phóng xạ tự phân hủy làm sinh ra các gốc oxy hóa/khử trong dung môi, khiến việc giữ nguyên một trạng thái oxi hóa duy nhất trong dung dịch loãng là thách thức lớn.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 5. Tính chất, Ứng dụng, Bảng đối chiếu & An toàn phóng xạ (#properties) -->
+    <section id="properties" class="py-16 bg-slate-900/45 border-y border-slate-800/80">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-14">
+
+            <div class="text-center max-w-3xl mx-auto">
+                <span class="text-radiant-bright font-mono text-xs font-bold uppercase tracking-widest">Đặc tính • Y học hạt nhân • Đối chiếu • An toàn</span>
+                <h2 class="text-3xl sm:text-4xl font-bold text-white mt-1">Tính Chất Nổi Bật, Ứng Dụng &amp; An Toàn Phóng Xạ</h2>
+                <p class="text-slate-400 mt-3 text-sm sm:text-base">
+                    Tổng hợp các đặc điểm cốt lõi của nguyên tố 85 At, triển vọng liệu pháp alpha nhắm trúng đích và quy chuẩn kiểm soát phóng xạ.
+                </p>
+            </div>
+
+            <!-- 4 Thẻ giải thích đặc tính & ứng dụng trọng tâm -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <!-- Thẻ 1 -->
+                <div class="glass-card rounded-3xl p-6 sm:p-7 hover:border-radiant-bright/45 transition-all">
+                    <div class="w-11 h-11 rounded-2xl bg-radiant/15 border border-radiant/35 flex items-center justify-center text-radiant-bright mb-4">
+                        <i data-lucide="hourglass" class="w-6 h-6"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-2">1. Tính Hiếm Cực Độ &amp; Chu Kỳ Bán Rã Ngắn</h3>
+                    <p class="text-sm text-slate-300 leading-relaxed">
+                        Không có đồng vị nào của Astatine bền vững: đồng vị có chu kỳ bán rã dài nhất là <span class="font-mono text-radiant-bright">²¹⁰At</span> (~8.1 giờ) hoặc <span class="font-mono text-halogen-glow">²¹¹At</span> (~7.2 giờ). Do phân rã liên tục, lượng Astatine tự nhiên trên Trái Đất cực kỳ nhỏ bé, buộc các phòng thí nghiệm phải sản xuất tại chỗ bằng máy gia tốc (cyclotron) và sử dụng ngay lập tức.
+                    </p>
+                </div>
+
+                <!-- Thẻ 2 -->
+                <div class="glass-card rounded-3xl p-6 sm:p-7 hover:border-halogen/45 transition-all">
+                    <div class="w-11 h-11 rounded-2xl bg-halogen/15 border border-halogen/35 flex items-center justify-center text-halogen-glow mb-4">
+                        <i data-lucide="layers" class="w-6 h-6"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-2">2. Vị Trí Đặc Biệt Trong Nhóm Halogen (Giữa Iốt &amp; Radon)</h3>
+                    <p class="text-sm text-slate-300 leading-relaxed">
+                        Nằm ở cuối Nhóm 17 dưới Iốt (I) và ngay trước khí hiếm phóng xạ Radon (Rn), Astatine mang đặc trưng lai giữa halogen và á kim. Độ âm điện giảm xuống khoảng <span class="font-mono text-white">~2.2</span> khiến liên kết với cacbon và kim loại có tính chất riêng, đồng thời dễ thể hiện các trạng thái oxi hóa dương hơn so với các halogen nhẹ.
+                    </p>
+                </div>
+
+                <!-- Thẻ 3 -->
+                <div class="glass-card rounded-3xl p-6 sm:p-7 hover:border-halogen-indigo/45 transition-all">
+                    <div class="w-11 h-11 rounded-2xl bg-halogen-indigo/15 border border-halogen-indigo/35 flex items-center justify-center text-halogen-indigo mb-4">
+                        <i data-lucide="crosshair" class="w-6 h-6"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-2">3. Y Học Hạt Nhân &amp; Liệu Pháp Alpha Nhắm Trúng Đích (TAT)</h3>
+                    <p class="text-sm text-slate-300 leading-relaxed">
+                        Đồng vị <strong class="text-white font-mono">²¹¹At</strong> (chu kỳ bán rã <span class="font-mono text-halogen-glow">~7.2 giờ</span>) đang được nghiên cứu nổi bật trong <strong class="text-radiant-bright">Liệu pháp alpha nhắm trúng đích (Targeted Alpha Therapy - TAT)</strong> điều trị ung thư. Hạt alpha giải phóng năng lượng lớn trên quãng đường chỉ vài đường kính tế bào (~50–80 µm), giúp tiêu diệt tế bào khối u có chọn lọc mà ít gây tổn thương mô lành xa mục tiêu hơn (không phát xạ chuỗi con độc hại dài ngày như một số đồng vị alpha khác).
+                    </p>
+                </div>
+
+                <!-- Thẻ 4 -->
+                <div class="glass-card rounded-3xl p-6 sm:p-7 hover:border-amber-400/45 transition-all">
+                    <div class="w-11 h-11 rounded-2xl bg-amber-400/15 border border-amber-400/35 flex items-center justify-center text-amber-300 mb-4">
+                        <i data-lucide="cpu" class="w-6 h-6"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-2">4. An Toàn Bức Xạ &amp; Khó Khăn Tổng Hợp</h3>
+                    <p class="text-sm text-slate-300 leading-relaxed">
+                        Việc tổng hợp <span class="font-mono text-white">²¹¹At</span> đòi hỏi chùm hạt alpha có năng lượng phù hợp (~28–29 MeV) bắn phá bia <span class="font-mono text-slate-200">²⁰⁹Bi</span> trong máy gia tốc cyclotron, sau đó tách hóa học nhanh chóng trong thời gian tính bằng giờ. Quá trình này đòi hỏi hạ tầng che chắn bức xạ, tủ thao tác kín và quy trình an toàn nghiêm ngặt.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Bảng so sánh trực quan: Astatine (At - 85), Iodine / Iốt (I - 53) và Polonium (Po - 84) -->
+            <div>
+                <div class="max-w-3xl mb-6">
+                    <span class="text-halogen-glow font-mono text-xs font-bold uppercase tracking-widest">Bảng đối chiếu nguyên tố</span>
+                    <h3 class="text-2xl sm:text-3xl font-bold text-white mt-1">So Sánh Trực Quan: Astatine (At - 85), Iốt (I - 53) &amp; Poloni (Po - 84)</h3>
+                </div>
+
+                <div class="overflow-x-auto glass-card rounded-3xl shadow-xl">
+                    <table class="w-full text-left border-collapse">
+                        <thead>
+                            <tr class="border-b border-slate-800 bg-obsidian/85 text-xs sm:text-sm uppercase tracking-wider">
+                                <th class="py-4 px-5 text-slate-400 font-semibold">Tiêu chí</th>
+                                <th class="py-4 px-5 text-radiant-bright font-bold bg-radiant/5">
+                                    <span class="inline-flex items-center gap-2">
+                                        <span class="px-2 py-0.5 rounded bg-radiant/20 border border-radiant/40 font-mono">85 At</span>
+                                        Astatine
+                                    </span>
+                                </th>
+                                <th class="py-4 px-5 text-halogen-glow font-bold">
+                                    <span class="inline-flex items-center gap-2">
+                                        <span class="px-2 py-0.5 rounded bg-halogen/20 border border-halogen/40 font-mono">53 I</span>
+                                        Iodine (Iốt)
+                                    </span>
+                                </th>
+                                <th class="py-4 px-5 text-halogen-indigo font-bold">
+                                    <span class="inline-flex items-center gap-2">
+                                        <span class="px-2 py-0.5 rounded bg-halogen-indigo/20 border border-halogen-indigo/40 font-mono">84 Po</span>
+                                        Polonium (Poloni)
+                                    </span>
+                                </th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-slate-800/80 text-sm">
+                            <tr class="hover:bg-slate-900/60 transition-colors">
+                                <td class="py-3.5 px-5 font-medium text-slate-300">Số hiệu nguyên tử</td>
+                                <td class="py-3.5 px-5 font-mono font-bold text-radiant-bright bg-radiant/5">85</td>
+                                <td class="py-3.5 px-5 font-mono font-semibold text-white">53</td>
+                                <td class="py-3.5 px-5 font-mono font-semibold text-white">84</td>
+                            </tr>
+                            <tr class="hover:bg-slate-900/60 transition-colors">
+                                <td class="py-3.5 px-5 font-medium text-slate-300">Nhóm / Phân loại</td>
+                                <td class="py-3.5 px-5 text-white bg-radiant/5">Nhóm 17 • Halogen nặng nhất / Á kim</td>
+                                <td class="py-3.5 px-5 text-slate-300">Nhóm 17 • Phi kim Halogen (Chu kỳ 5)</td>
+                                <td class="py-3.5 px-5 text-slate-300">Nhóm 16 (Chalcogen) • Á kim phóng xạ (Chu kỳ 6)</td>
+                            </tr>
+                            <tr class="hover:bg-slate-900/60 transition-colors">
+                                <td class="py-3.5 px-5 font-medium text-slate-300">Chu kỳ bán rã / Độ bền</td>
+                                <td class="py-3.5 px-5 text-radiant-bright bg-radiant/5">Không có đồng vị bền; ²¹⁰At ~8.1h, ²¹¹At ~7.2h</td>
+                                <td class="py-3.5 px-5 text-slate-300">Đồng vị bền tự nhiên ¹²⁷I (100% phổ biến)</td>
+                                <td class="py-3.5 px-5 text-slate-300">Không có đồng vị bền; ²¹⁰Po ≈ 138.4 ngày (phân rã α)</td>
+                            </tr>
+                            <tr class="hover:bg-slate-900/60 transition-colors">
+                                <td class="py-3.5 px-5 font-medium text-slate-300">Độ âm điện &amp; Xu hướng hóa học</td>
+                                <td class="py-3.5 px-5 text-white bg-radiant/5">~2.2 • Xu hướng á kim / kim loại mạnh hơn Iốt</td>
+                                <td class="py-3.5 px-5 text-slate-300">~2.66 • Halogen điển hình, tạo tinh thể tím đen I₂</td>
+                                <td class="py-3.5 px-5 text-slate-300">~2.0 • Chalcogen nặng, mạng lập phương đơn giản (α-Po)</td>
+                            </tr>
+                            <tr class="hover:bg-slate-900/60 transition-colors">
+                                <td class="py-3.5 px-5 font-medium text-slate-300">Ứng dụng / Nghiên cứu tiêu biểu</td>
+                                <td class="py-3.5 px-5 text-slate-200 bg-radiant/5">Liệu pháp alpha nhắm trúng đích (²¹¹At TAT), hóa phóng xạ vi lượng</td>
+                                <td class="py-3.5 px-5 text-slate-300">Y tế &amp; sát trùng, muối iốt dinh dưỡng, thuốc cản quang, xúc tác</td>
+                                <td class="py-3.5 px-5 text-slate-300">Nguồn chuẩn hạt α (~5.3 MeV), nguồn nhiệt đồng vị đặc thù</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Khung lưu ý an toàn phóng xạ & thực nghiệm -->
+            <div class="bg-gradient-to-r from-red-950/50 via-slate-900 to-obsidian border border-red-500/35 rounded-3xl p-6 sm:p-8">
+                <div class="flex flex-col md:flex-row items-start gap-5">
+                    <div class="w-12 h-12 rounded-2xl bg-red-500/20 border border-red-500/40 flex items-center justify-center text-red-400 shrink-0">
+                        <i data-lucide="shield-alert" class="w-7 h-7"></i>
+                    </div>
+                    <div class="space-y-2 flex-1">
+                        <h3 class="text-xl font-bold text-white">Lưu Ý An Toàn Phóng Xạ &amp; Thực Nghiệm</h3>
+                        <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+                            Mọi thao tác thực nghiệm liên quan đến đồng vị phóng xạ của Astatine đều phải diễn ra trong <strong class="text-white">tủ hút / tủ thao tác găng tay phóng xạ kín</strong> có kiểm soát luồng khí và bộ lọc phù hợp, đi kèm <strong class="text-halogen-glow">giám sát nhiễm xạ bề mặt</strong>, đo liều cá nhân và tuân thủ nghiêm ngặt quy định an toàn bức xạ. Do <strong class="text-radiant-bright">chu kỳ bán rã rất ngắn</strong> (~7.2–8.1 giờ đối với ²¹¹At / ²¹⁰At), việc lưu trữ kéo dài hoặc vận chuyển đường xa không khả thi — mẫu phải được điều chế, tinh chế và sử dụng ngay tại cơ sở có máy gia tốc và phòng hóa phóng xạ đạt chuẩn.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Footer gọn gàng bằng tiếng Việt -->
+    <footer class="bg-obsidian border-t border-slate-800/80 py-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-slate-400">
+            <div class="flex items-center gap-2.5">
+                <span class="px-2.5 py-0.5 rounded bg-radiant/15 border border-radiant-bright/40 font-mono font-bold text-radiant-bright text-xs">85 At</span>
+                <span>Trang thông tin khoa học trực quan về nguyên tố Astatine</span>
+            </div>
+            <div class="text-xs text-slate-500">
+                Tài liệu giáo dục STEM • Mô phỏng 2D HTML5 Canvas
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript thuần điều khiển giao diện & 3 mô phỏng HTML5 Canvas -->
+    <script>
+        // Khởi tạo biểu tượng Lucide
+        lucide.createIcons();
+
+        // Điều khiển Menu Mobile
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const mobileLinks = document.querySelectorAll('.mobile-link');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        mobileLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+            });
+        });
+
+        // =========================================================================
+        // 1. MÔ PHỎNG NGUYÊN TỬ BOHR 2D (210At) & BẮT ELECTRON (EC) / PHÂN RÃ ALPHA
+        // =========================================================================
+        const atomCanvas = document.getElementById('atomCanvas');
+        const atomCtx = atomCanvas.getContext('2d');
+        const atomWrapper = document.getElementById('atom-canvas-wrapper');
+
+        const shellsInfo = [
+            {
+                id: 0,
+                label: 'Lớp 1 (K)',
+                electrons: 2,
+                subshell: '1s²',
+                color: '#38bdf8',
+                speed: 1.55,
+                role: 'Lớp electron sát hạt nhân nhất (1s²). Trong quá trình Bắt electron (EC), một proton hạt nhân có thể bắt giữ electron ở lớp trong (như K hoặc L) để biến thành neutron.'
+            },
+            {
+                id: 1,
+                label: 'Lớp 2 (L)',
+                electrons: 8,
+                subshell: '2s² 2p⁶',
+                color: '#2dd4bf',
+                speed: -1.15,
+                role: 'Lớp vỏ bão hòa 8 electron (2s² 2p⁶), tạo thành vùng chắn điện tích dương của hạt nhân 85 proton.'
+            },
+            {
+                id: 2,
+                label: 'Lớp 3 (M)',
+                electrons: 18,
+                subshell: '3s² 3p⁶ 3d¹⁰',
+                color: '#818cf8',
+                speed: 0.90,
+                role: 'Lớp vỏ đầy đủ 18 electron hoàn chỉnh phân lớp 3d¹⁰, góp phần định hình cấu trúc lớp vỏ nguyên tử nặng.'
+            },
+            {
+                id: 3,
+                label: 'Lớp 4 (N)',
+                electrons: 32,
+                subshell: '4s² 4p⁶ 4d¹⁰ 4f¹⁴',
+                color: '#facc15',
+                speed: -0.70,
+                role: 'Lớp vỏ chứa 32 electron (gồm cả phân lớp 4f¹⁴), đặc trưng cho cấu trúc chu kỳ 6 trong bảng tuần hoàn.'
+            },
+            {
+                id: 4,
+                label: 'Lớp 5 (O)',
+                electrons: 18,
+                subshell: '5s² 5p⁶ 5d¹⁰',
+                color: '#c084fc',
+                speed: 0.55,
+                role: 'Lớp vỏ áp chót gồm 18 electron nằm sát lớp hóa trị ngoài cùng 6s² 6p⁵.'
+            },
+            {
+                id: 5,
+                label: 'Lớp 6 (P • Hóa trị)',
+                electrons: 7,
+                subshell: '6s² 6p⁵',
+                color: '#a855f7',
+                speed: -0.42,
+                role: 'Lớp hóa trị đặc trưng của halogen với 7 electron ngoài cùng, thiếu 1 electron để đạt cấu hình khí hiếm Radon ([Rn]). Tuy nhiên, do bán kính lớn và hiệu ứng tương đối tính mạnh, At có độ âm điện thấp (~2.2) và xu hướng thể hiện tính á kim / hóa trị dương cao hơn so với Iốt.'
+            }
+        ];
+
+        let isAtomRunning = true;
+        let atomSpeed = 1.0;
+        let selectedShell = 5; // Mặc định hiển thị nổi bật lớp hóa trị 6
+        let lastAtomTs = 0;
+        let shellAngles = shellsInfo.map((_, i) => i * 0.9);
+
+        // Trạng thái hạt nhân: 'initial' (210At), 'ec' (210Po sau bắt electron), 'alpha' (206Bi sau phân rã alpha)
+        let nuclearMode = 'initial';
+        let captureAnim = null; // { x, y, targetX, targetY, progress }
+        let alphaEjectAnim = null; // { x, y, vx, vy, trail: [] }
+        let pulseWave = { radius: 0, alpha: 0, color: '168, 85, 247' };
+
+        // Tạo 64 nucleon đại diện cho hạt nhân nặng
+        const nucleons = [];
+        for (let i = 0; i < 64; i++) {
+            const r = Math.sqrt(i / 64) * 15;
+            const theta = i * 2.39996;
+            nucleons.push({
+                x: Math.cos(theta) * r,
+                y: Math.sin(theta) * r,
+                isProton: i < 27
+            });
+        }
+
+        const shellSelectorGrid = document.getElementById('shell-selector-grid');
+        const shellDetailBox = document.getElementById('shell-detail-box');
+        const atomStatusTitle = document.getElementById('atom-status-title');
+        const atomStatusDesc = document.getElementById('atom-status-desc');
+        const nucleusTitleCard = document.getElementById('nucleus-title-card');
+        const nucleusFormulaBadge = document.getElementById('nucleus-formula-badge');
+        const protonStat = document.getElementById('proton-stat');
+        const protonNote = document.getElementById('proton-note');
+        const neutronStat = document.getElementById('neutron-stat');
+        const neutronNote = document.getElementById('neutron-note');
+        const decayEventBanner = document.getElementById('decay-event-banner');
+
+        function renderShellGrid() {
+            shellSelectorGrid.innerHTML = '';
+            shellsInfo.forEach((s, idx) => {
+                const active = selectedShell === idx;
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.className = `px-3 py-2 rounded-xl border text-left transition-all ${
+                    active
+                        ? 'bg-slate-800 border-radiant-bright shadow-md'
+                        : 'bg-obsidian/80 hover:bg-slate-900 border-slate-800'
+                }`;
+                btn.innerHTML = `
+                    <div class="flex items-center gap-1.5">
+                        <span class="w-2.5 h-2.5 rounded-full shrink-0" style="background-color: ${s.color}; box-shadow: 0 0 6px ${s.color}"></span>
+                        <span class="text-xs font-bold text-white truncate">${s.label.split(' ')[0]} ${s.label.split(' ')[1]}</span>
+                    </div>
+                    <div class="font-mono text-xs text-halogen-glow mt-1">${s.electrons} e⁻ • <span class="text-slate-400">${s.subshell.split(' ')[0]}</span></div>
+                `;
+                btn.addEventListener('click', () => {
+                    selectedShell = idx;
+                    renderShellGrid();
+                    shellDetailBox.innerHTML = `<strong class="text-radiant-bright block mb-1">${s.label} — ${s.electrons} electron (<span class="font-mono">${s.subshell}</span>):</strong>${s.role}`;
+                });
+                shellSelectorGrid.appendChild(btn);
+            });
+        }
+
+        function updateNuclearStateUI(mode) {
+            nuclearMode = mode;
+            if (mode === 'initial') {
+                nucleusTitleCard.textContent = 'Hạt nhân ²¹⁰At';
+                nucleusFormulaBadge.textContent = '85p⁺ • 125n⁰';
+                nucleusFormulaBadge.className = 'text-[11px] font-mono px-2.5 py-0.5 rounded bg-radiant/15 text-radiant-bright border border-radiant/35';
+                protonStat.textContent = '85';
+                protonNote.textContent = 'Điện tích hạt nhân +85';
+                neutronStat.textContent = '125';
+                neutronNote.textContent = 'Số khối A = 210';
+                atomStatusTitle.textContent = 'Hạt nhân ban đầu ²¹⁰At (85 p⁺, 125 n⁰) • 85 e⁻';
+                atomStatusDesc.textContent = '6 lớp vỏ: K(2), L(8), M(18), N(32), O(18), P(7)';
+                decayEventBanner.innerHTML = `<strong class="text-halogen-glow block mb-1">Cơ chế chuyển hóa của ²¹⁰At:</strong>Đồng vị <span class="font-mono text-white">²¹⁰At</span> chủ yếu phân rã qua <strong class="text-radiant-bright">Bắt electron (EC, ~99.8%)</strong> thành <span class="font-mono text-radiant-bright">²¹⁰Po</span>, và một nhánh nhỏ (~0.2%) <strong class="text-halogen-glow">Phân rã α</strong> thành <span class="font-mono text-halogen-glow">²⁰⁶Bi</span>.`;
+            } else if (mode === 'ec') {
+                nucleusTitleCard.textContent = 'Hạt nhân con ²¹⁰Po (Sau bắt electron EC)';
+                nucleusFormulaBadge.textContent = '84p⁺ • 126n⁰';
+                nucleusFormulaBadge.className = 'text-[11px] font-mono px-2.5 py-0.5 rounded bg-radiant/20 text-radiant-bright border border-radiant-bright/50';
+                protonStat.textContent = '84';
+                protonNote.textContent = '1 proton bắt e⁻ → biến thành neutron';
+                neutronStat.textContent = '126';
+                neutronNote.textContent = 'Số khối A giữ nguyên = 210';
+                atomStatusTitle.textContent = 'Đã chuyển hóa: ²¹⁰Po (84 p⁺, 126 n⁰) + νₑ';
+                atomStatusDesc.textContent = 'Bắt electron (EC): p⁺ + e⁻ → n⁰ + νₑ • Giải phóng tia X đặc trưng';
+                decayEventBanner.innerHTML = `<strong class="text-radiant-bright block mb-1">Phản ứng Bắt electron (EC): ²¹⁰At + e⁻ → ²¹⁰Po + νₑ</strong>Hạt nhân bắt giữ một electron lớp trong làm số proton giảm từ 85 xuống 84 (tạo Poloni-210), số neutron tăng từ 125 lên 126 và phát ra neutrino electron (νₑ) cùng tia X/gamma do sắp xếp lại lớp vỏ.`;
+            } else if (mode === 'alpha') {
+                nucleusTitleCard.textContent = 'Hạt nhân con ²⁰⁶Bi (Sau phân rã α)';
+                nucleusFormulaBadge.textContent = '83p⁺ • 123n⁰';
+                nucleusFormulaBadge.className = 'text-[11px] font-mono px-2.5 py-0.5 rounded bg-halogen/20 text-halogen-glow border border-halogen/50';
+                protonStat.textContent = '83';
+                protonNote.textContent = 'Giảm 2 proton (mang đi theo hạt α)';
+                neutronStat.textContent = '123';
+                neutronNote.textContent = 'Giảm 2 neutron (A giảm 4 → 206)';
+                atomStatusTitle.textContent = 'Đã chuyển hóa: ²⁰⁶Bi (83 p⁺, 123 n⁰) + ⁴He²⁺';
+                atomStatusDesc.textContent = 'Phân rã α: ²¹⁰At → ²⁰⁶Bi + ⁴He²⁺ • Hạt alpha ion hóa mạnh';
+                decayEventBanner.innerHTML = `<strong class="text-halogen-glow block mb-1">Phản ứng Phân rã Alpha: ²¹⁰At → ²⁰⁶Bi + ⁴He²⁺</strong>Hạt nhân phóng ra hạt alpha (2 proton + 2 neutron), chuyển thành Bismuth-206 (Z = 83, N = 123) kèm vệt ion hóa xanh lam đặc trưng.`;
+            }
+        }
+
+        document.getElementById('decayEcBtn').addEventListener('click', () => {
+            const w = atomWrapper.clientWidth || 460;
+            const h = atomWrapper.clientHeight || 460;
+            const cx = w / 2;
+            const cy = h / 2;
+            const maxR = Math.min(cx, cy) - 20;
+            const rK = Math.max(26, maxR * 0.18);
+            const ang = shellAngles[0];
+
+            alphaEjectAnim = null;
+            captureAnim = {
+                x: cx + Math.cos(ang) * rK,
+                y: cy + Math.sin(ang) * rK,
+                targetX: cx,
+                targetY: cy,
+                progress: 0
+            };
+            pulseWave = { radius: 18, alpha: 0.9, color: '192, 132, 252' };
+            updateNuclearStateUI('ec');
+        });
+
+        document.getElementById('decayAlphaBtn').addEventListener('click', () => {
+            const w = atomWrapper.clientWidth || 460;
+            const h = atomWrapper.clientHeight || 460;
+            const cx = w / 2;
+            const cy = h / 2;
+            const launchAng = -0.6;
+            const spd = 245;
+
+            captureAnim = null;
+            alphaEjectAnim = {
+                x: cx,
+                y: cy,
+                vx: Math.cos(launchAng) * spd,
+                vy: Math.sin(launchAng) * spd,
+                trail: []
+            };
+            pulseWave = { radius: 18, alpha: 0.95, color: '56, 189, 248' };
+            updateNuclearStateUI('alpha');
+        });
+
+        document.getElementById('resetAtomBtn').addEventListener('click', () => {
+            captureAnim = null;
+            alphaEjectAnim = null;
+            pulseWave = { radius: 0, alpha: 0, color: '168, 85, 247' };
+            updateNuclearStateUI('initial');
+        });
+
+        function resizeAtomCanvas() {
+            const rect = atomWrapper.getBoundingClientRect();
+            if (rect.width === 0) return;
+            const dpr = window.devicePixelRatio || 1;
+            atomCanvas.width = rect.width * dpr;
+            atomCanvas.height = rect.height * dpr;
+            atomCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        }
+
+        function drawAtom(timestamp) {
+            if (!lastAtomTs) lastAtomTs = timestamp;
+            const dt = Math.min(0.05, (timestamp - lastAtomTs) / 1000);
+            lastAtomTs = timestamp;
+
+            const width = atomWrapper.clientWidth;
+            const height = atomWrapper.clientHeight;
+            const cx = width / 2;
+            const cy = height / 2;
+            const maxRadius = Math.min(cx, cy) - 20;
+            const innerStart = Math.max(26, maxRadius * 0.18);
+            const ringStep = (maxRadius - innerStart) / (shellsInfo.length - 1);
+
+            atomCtx.clearRect(0, 0, width, height);
+
+            // Lưới tọa độ nền mờ
+            atomCtx.strokeStyle = 'rgba(148, 163, 184, 0.06)';
+            atomCtx.lineWidth = 1;
+            atomCtx.beginPath();
+            atomCtx.moveTo(cx, 12);
+            atomCtx.lineTo(cx, height - 12);
+            atomCtx.moveTo(12, cy);
+            atomCtx.lineTo(width - 12, cy);
+            atomCtx.stroke();
+
+            if (isAtomRunning) {
+                shellsInfo.forEach((s, i) => {
+                    shellAngles[i] += s.speed * atomSpeed * dt;
+                });
+            }
+
+            // Sóng lan tỏa năng lượng khi phân rã
+            if (pulseWave.alpha > 0) {
+                pulseWave.radius += dt * 190;
+                pulseWave.alpha = Math.max(0, pulseWave.alpha - dt * 0.75);
+                atomCtx.beginPath();
+                atomCtx.arc(cx, cy, pulseWave.radius, 0, Math.PI * 2);
+                atomCtx.strokeStyle = `rgba(${pulseWave.color}, ${pulseWave.alpha})`;
+                atomCtx.lineWidth = 3.5;
+                atomCtx.stroke();
+            }
+
+            // Vẽ 6 lớp vỏ & các electron
+            shellsInfo.forEach((shell, idx) => {
+                const r = innerStart + idx * ringStep;
+                const isSelected = selectedShell === idx;
+
+                atomCtx.beginPath();
+                atomCtx.arc(cx, cy, r, 0, Math.PI * 2);
+                atomCtx.strokeStyle = isSelected ? shell.color : 'rgba(148, 163, 184, 0.22)';
+                atomCtx.lineWidth = isSelected ? 2.2 : 1.1;
+                atomCtx.stroke();
+
+                const eRadius = idx === 5 ? 4.0 : (shell.electrons > 20 ? 2.5 : 3.0);
+                for (let e = 0; e < shell.electrons; e++) {
+                    const theta = shellAngles[idx] + (e * Math.PI * 2) / shell.electrons;
+                    const ex = cx + Math.cos(theta) * r;
+                    const ey = cy + Math.sin(theta) * r;
+
+                    atomCtx.beginPath();
+                    atomCtx.arc(ex, ey, isSelected ? eRadius + 1 : eRadius, 0, Math.PI * 2);
+                    atomCtx.fillStyle = shell.color;
+                    atomCtx.fill();
+                }
+            });
+
+            // Hào quang hạt nhân
+            const nucGlow = atomCtx.createRadialGradient(cx, cy, 2, cx, cy, 26);
+            nucGlow.addColorStop(0, 'rgba(168, 85, 247, 0.65)');
+            nucGlow.addColorStop(0.6, 'rgba(56, 189, 248, 0.22)');
+            nucGlow.addColorStop(1, 'rgba(7, 11, 20, 0)');
+            atomCtx.beginPath();
+            atomCtx.arc(cx, cy, 26, 0, Math.PI * 2);
+            atomCtx.fillStyle = nucGlow;
+            atomCtx.fill();
+
+            // Vẽ nucleon
+            nucleons.forEach(n => {
+                atomCtx.beginPath();
+                atomCtx.arc(cx + n.x * 0.88, cy + n.y * 0.88, 2.9, 0, Math.PI * 2);
+                atomCtx.fillStyle = n.isProton ? '#fb7185' : '#cbd5e1';
+                atomCtx.fill();
+            });
+
+            // Nhãn hạt nhân hiện tại
+            const centerLabel = nuclearMode === 'initial' ? '²¹⁰At' : (nuclearMode === 'ec' ? '²¹⁰Po' : '²⁰⁶Bi');
+            atomCtx.fillStyle = '#ffffff';
+            atomCtx.font = 'bold 10px "JetBrains Mono", monospace';
+            atomCtx.textAlign = 'center';
+            atomCtx.textBaseline = 'middle';
+            atomCtx.fillText(centerLabel, cx, cy);
+
+            // Hoạt ảnh electron bị hạt nhân bắt giữ (EC)
+            if (captureAnim && captureAnim.progress < 1) {
+                captureAnim.progress = Math.min(1, captureAnim.progress + dt * 2.2);
+                const curX = captureAnim.x + (captureAnim.targetX - captureAnim.x) * captureAnim.progress;
+                const curY = captureAnim.y + (captureAnim.targetY - captureAnim.y) * captureAnim.progress;
+
+                atomCtx.beginPath();
+                atomCtx.arc(curX, curY, 5, 0, Math.PI * 2);
+                atomCtx.fillStyle = '#f472b6';
+                atomCtx.fill();
+
+                atomCtx.fillStyle = '#f472b6';
+                atomCtx.font = 'bold 11px "JetBrains Mono", monospace';
+                atomCtx.textAlign = 'left';
+                atomCtx.fillText('e⁻ bị bắt giữ (EC)', curX + 10, curY - 8);
+            }
+
+            // Hoạt ảnh hạt alpha (2p + 2n) bứt ra kèm vệt bức xạ xanh lam
+            if (alphaEjectAnim) {
+                alphaEjectAnim.trail.push({ x: alphaEjectAnim.x, y: alphaEjectAnim.y });
+                if (alphaEjectAnim.trail.length > 26) alphaEjectAnim.trail.shift();
+
+                alphaEjectAnim.x += alphaEjectAnim.vx * dt;
+                alphaEjectAnim.y += alphaEjectAnim.vy * dt;
+
+                for (let t = 0; t < alphaEjectAnim.trail.length; t++) {
+                    const pt = alphaEjectAnim.trail[t];
+                    const ratio = (t + 1) / alphaEjectAnim.trail.length;
+                    atomCtx.beginPath();
+                    atomCtx.arc(pt.x, pt.y, 4 * ratio, 0, Math.PI * 2);
+                    atomCtx.fillStyle = `rgba(56, 189, 248, ${ratio * 0.55})`;
+                    atomCtx.fill();
+                }
+
+                const ax = alphaEjectAnim.x;
+                const ay = alphaEjectAnim.y;
+                const offsets = [
+                    { dx: -3.5, dy: -3.5, p: true },
+                    { dx: 3.5,  dy: 3.5,  p: true },
+                    { dx: 3.5,  dy: -3.5, p: false },
+                    { dx: -3.5, dy: 3.5,  p: false }
+                ];
+                offsets.forEach(o => {
+                    atomCtx.beginPath();
+                    atomCtx.arc(ax + o.dx, ay + o.dy, 3.2, 0, Math.PI * 2);
+                    atomCtx.fillStyle = o.p ? '#fb7185' : '#f8fafc';
+                    atomCtx.fill();
+                });
+
+                atomCtx.fillStyle = '#7dd3fc';
+                atomCtx.font = 'bold 11px "JetBrains Mono", monospace';
+                atomCtx.textAlign = 'left';
+                atomCtx.fillText('α (⁴He²⁺)', Math.min(width - 80, ax + 10), Math.max(20, ay - 8));
+
+                if (ax > width + 30 || ay < -30 || ax < -30 || ay > height + 30) {
+                    alphaEjectAnim.x = cx;
+                    alphaEjectAnim.y = cy;
+                    alphaEjectAnim.trail = [];
+                }
+            }
+
+            requestAnimationFrame(drawAtom);
+        }
+
+        // Nhấp trực tiếp lên quỹ đạo trên Canvas để chọn lớp 1..6
+        atomCanvas.addEventListener('click', (e) => {
+            const rect = atomCanvas.getBoundingClientRect();
+            const dist = Math.hypot((e.clientX - rect.left) - rect.width / 2, (e.clientY - rect.top) - rect.height / 2);
+            const maxRadius = Math.min(rect.width / 2, rect.height / 2) - 20;
+            const innerStart = Math.max(26, maxRadius * 0.18);
+            const ringStep = (maxRadius - innerStart) / (shellsInfo.length - 1);
+
+            let closest = -1;
+            let minDiff = 18;
+            shellsInfo.forEach((_, idx) => {
+                const diff = Math.abs(dist - (innerStart + idx * ringStep));
+                if (diff < minDiff) {
+                    minDiff = diff;
+                    closest = idx;
+                }
+            });
+
+            if (closest !== -1) {
+                selectedShell = closest;
+                renderShellGrid();
+                const s = shellsInfo[closest];
+                shellDetailBox.innerHTML = `<strong class="text-radiant-bright block mb-1">${s.label} — ${s.electrons} electron (<span class="font-mono">${s.subshell}</span>):</strong>${s.role}`;
+            }
+        });
+
+        const toggleAtomAnimBtn = document.getElementById('toggleAtomAnimBtn');
+        const atomSpeedRange = document.getElementById('atomSpeedRange');
+        const atomSpeedValue = document.getElementById('atomSpeedValue');
+
+        toggleAtomAnimBtn.addEventListener('click', () => {
+            isAtomRunning = !isAtomRunning;
+            toggleAtomAnimBtn.innerHTML = isAtomRunning
+                ? `<i data-lucide="pause" class="w-4 h-4"></i><span>Tạm dừng</span>`
+                : `<i data-lucide="play" class="w-4 h-4"></i><span>Tiếp tục</span>`;
+            lucide.createIcons();
+        });
+
+        atomSpeedRange.addEventListener('input', (e) => {
+            atomSpeed = parseFloat(e.target.value);
+            atomSpeedValue.textContent = atomSpeed.toFixed(1) + 'x';
+        });
+
+        // =========================================================================
+        // 2. PHÒNG THÍ NGHIỆM ẢO 2 CHẾ ĐỘ (#lab)
+        // =========================================================================
+        const tabDecayModeBtn = document.getElementById('tabDecayModeBtn');
+        const tabChemModeBtn = document.getElementById('tabChemModeBtn');
+        const modeDecayPanel = document.getElementById('mode-decay-panel');
+        const modeChemPanel = document.getElementById('mode-chem-panel');
+
+        tabDecayModeBtn.addEventListener('click', () => {
+            modeDecayPanel.classList.remove('hidden');
+            modeChemPanel.classList.add('hidden');
+            tabDecayModeBtn.className = 'px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-gradient-to-r from-radiant to-halogen-indigo text-white shadow-md transition-all flex items-center gap-2';
+            tabChemModeBtn.className = 'px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold text-slate-400 hover:text-white transition-all flex items-center gap-2';
+            resizeDecaySimCanvas();
+        });
+
+        tabChemModeBtn.addEventListener('click', () => {
+            modeChemPanel.classList.remove('hidden');
+            modeDecayPanel.classList.add('hidden');
+            tabChemModeBtn.className = 'px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-gradient-to-r from-radiant to-halogen-indigo text-white shadow-md transition-all flex items-center gap-2';
+            tabDecayModeBtn.className = 'px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold text-slate-400 hover:text-white transition-all flex items-center gap-2';
+            resizeChemSimCanvas();
+        });
+
+        // --- Chế độ 1: Phân rã nhanh 210At (T1/2 ≈ 8.1 giờ) ---
+        const decaySimCanvas = document.getElementById('decaySimCanvas');
+        const decaySimCtx = decaySimCanvas.getContext('2d');
+        const decaySimWrapper = document.getElementById('decay-sim-wrapper');
+        const timeHoursSlider = document.getElementById('timeHoursSlider');
+        const timeElapsedReadout = document.getElementById('timeElapsedReadout');
+        const statRemPct = document.getElementById('stat-rem-pct');
+        const statDecPct = document.getElementById('stat-dec-pct');
+        const statTimeText = document.getElementById('stat-time-text');
+        const statCyclesText = document.getElementById('stat-cycles-text');
+
+        const T_HALF_AT210 = 8.1; // giờ
+        const totalSampleAtoms = 120;
+        // Gán thứ tự phân rã xác định cho 120 hạt nhân mẫu
+        const sampleAtoms = [];
+        for (let i = 0; i < totalSampleAtoms; i++) {
+            const threshold = (i + 0.5) / totalSampleAtoms;
+            sampleAtoms.push({
+                nx: ((i % 15) + 0.5) / 15,
+                ny: (Math.floor(i / 15) + 0.5) / 8,
+                decayThreshold: threshold,
+                isAlphaBranch: i % 8 === 0
+            });
+        }
+
+        function updateDecaySimulation() {
+            const hours = parseFloat(timeHoursSlider.value);
+            const cycles = hours / T_HALF_AT210;
+            const remFraction = Math.pow(0.5, cycles);
+            const decFraction = 1 - remFraction;
+
+            timeElapsedReadout.textContent = `${hours.toFixed(1)} giờ (${cycles.toFixed(2)} T₁/₂)`;
+            statRemPct.textContent = `${(remFraction * 100).toFixed(1)}%`;
+            statDecPct.textContent = `${(decFraction * 100).toFixed(1)}%`;
+            statTimeText.textContent = `${hours.toFixed(2)} giờ`;
+            statCyclesText.textContent = `${cycles.toFixed(2)} T₁/₂`;
+
+            renderDecaySimulationCanvas(decFraction);
+        }
+
+        function resizeDecaySimCanvas() {
+            const rect = decaySimWrapper.getBoundingClientRect();
+            if (rect.width === 0) return;
+            const dpr = window.devicePixelRatio || 1;
+            decaySimCanvas.width = rect.width * dpr;
+            decaySimCanvas.height = rect.height * dpr;
+            decaySimCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+            updateDecaySimulation();
+        }
+
+        function renderDecaySimulationCanvas(decFraction) {
+            const width = decaySimWrapper.clientWidth;
+            const height = decaySimWrapper.clientHeight;
+            if (width === 0 || height === 0) return;
+
+            decaySimCtx.clearRect(0, 0, width, height);
+
+            const padX = 36;
+            const padT = 56;
+            const padB = 34;
+            const areaW = width - padX * 2;
+            const areaH = height - padT - padB;
+
+            // Khung vùng mẫu vi lượng
+            decaySimCtx.strokeStyle = 'rgba(148, 163, 184, 0.18)';
+            decaySimCtx.lineWidth = 1.5;
+            decaySimCtx.beginPath();
+            decaySimCtx.roundRect(padX, padT, areaW, areaH, 16);
+            decaySimCtx.stroke();
+
+            sampleAtoms.forEach((atom, idx) => {
+                const isDecayed = atom.decayThreshold <= decFraction;
+                const jitterX = Math.sin(idx * 12.9898) * 6;
+                const jitterY = Math.cos(idx * 78.233) * 6;
+                const x = padX + atom.nx * areaW + jitterX;
+                const y = padT + atom.ny * areaH + jitterY;
+
+                decaySimCtx.beginPath();
+                decaySimCtx.arc(x, y, 5.2, 0, Math.PI * 2);
+                if (!isDecayed) {
+                    decaySimCtx.fillStyle = '#c084fc'; // 210At còn lại (tím phóng xạ)
+                    decaySimCtx.fill();
+                } else {
+                    decaySimCtx.fillStyle = atom.isAlphaBranch ? '#38bdf8' : '#818cf8'; // 206Bi / 210Po
+                    decaySimCtx.fill();
+                }
+            });
+
+            decaySimCtx.fillStyle = '#94a3b8';
+            decaySimCtx.font = '11px "Inter", sans-serif';
+            decaySimCtx.textAlign = 'center';
+            decaySimCtx.fillText('Mật độ hạt nhân mô phỏng quy mô vi lượng (Tím: ²¹⁰At • Xanh: Sản phẩm ²¹⁰Po / ²⁰⁶Bi)', width / 2, height - 12);
+        }
+
+        timeHoursSlider.addEventListener('input', updateDecaySimulation);
+
+        // --- Chế độ 2: Hóa học Halogen nặng & Liên kết At–X ---
+        const chemSimCanvas = document.getElementById('chemSimCanvas');
+        const chemSimCtx = chemSimCanvas.getContext('2d');
+        const chemSimWrapper = document.getElementById('chem-sim-wrapper');
+        const chemEnvBtns = document.querySelectorAll('.chem-env-btn');
+        const chemEnvBadge = document.getElementById('chem-env-badge');
+        const chemHeading = document.getElementById('chem-heading');
+        const chemOxState = document.getElementById('chem-ox-state');
+        const chemSpecies = document.getElementById('chem-species');
+        const chemDescription = document.getElementById('chem-description');
+
+        let currentChemEnv = 'reduce'; // reduce | oxidize | organic
+        let chemPhase = 0;
+        let lastChemTs = 0;
+
+        const chemPresets = {
+            reduce: {
+                badge: 'Khử về At⁻',
+                heading: 'Môi Trường Khử: Hình Thành Ion Astatua (At⁻)',
+                oxState: '-1 (Ion At⁻)',
+                species: 'At⁻ (tương tự I⁻)',
+                desc: 'Trong môi trường có chất khử thích hợp, nguyên tử At ở quy mô vết tồn tại dưới dạng anion At⁻ tương tự ion iođua I⁻, có thể tham gia đồng kết tủa với các muối kim loại nặng khó tan trong phân tích hóa phóng xạ.'
+            },
+            oxidize: {
+                badge: 'Oxy hóa lên At⁺ / AtO₃⁻',
+                heading: 'Môi Trường Oxy Hóa: Trạng Thái Dương (At⁺ / AtO₃⁻)',
+                oxState: '+1 / +5 (At⁺, AtO₃⁻)',
+                species: 'At⁺ / AtO₃⁻ (tính á kim rõ hơn Iốt)',
+                desc: 'Khi gặp tác nhân oxy hóa mạnh, Astatine dễ chuyển lên các trạng thái oxi hóa dương như At⁺ hoặc astatat (AtO₃⁻). Do độ âm điện thấp (~2.2) hơn Iốt (~2.66), At thể hiện xu hướng á kim / kim loại rõ rệt hơn.'
+            },
+            organic: {
+                badge: 'Tạo liên kết hữu cơ Ar–At',
+                heading: 'Gắn Vào Khung Phân Tử Hữu Cơ (Ar–At)',
+                oxState: 'Liên kết cộng hóa trị phân cực (C–At)',
+                species: 'Ar–At (Astatination)',
+                desc: 'Trong hóa phóng xạ hiện đại (đặc biệt với đồng vị ²¹¹At), các phản ứng astatination tạo liên kết aryl–astatine (Ar–At) cho phép gắn nguyên tử phóng xạ lên phân tử mang sinh học nhằm định hướng tới tế bào đích.'
+            }
+        };
+
+        chemEnvBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                currentChemEnv = btn.getAttribute('data-env');
+                chemEnvBtns.forEach(b => {
+                    b.className = 'chem-env-btn px-3.5 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-800 text-left transition-all';
+                });
+                btn.className = 'chem-env-btn px-3.5 py-2.5 rounded-xl bg-radiant/20 border border-radiant-bright text-left transition-all';
+
+                const data = chemPresets[currentChemEnv];
+                chemEnvBadge.textContent = data.badge;
+                chemHeading.textContent = data.heading;
+                chemOxState.textContent = data.oxState;
+                chemSpecies.textContent = data.species;
+                chemDescription.textContent = data.desc;
+            });
+        });
+
+        function resizeChemSimCanvas() {
+            const rect = chemSimWrapper.getBoundingClientRect();
+            if (rect.width === 0) return;
+            const dpr = window.devicePixelRatio || 1;
+            chemSimCanvas.width = rect.width * dpr;
+            chemSimCanvas.height = rect.height * dpr;
+            chemSimCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        }
+
+        function drawChemSimulation(timestamp) {
+            if (!lastChemTs) lastChemTs = timestamp;
+            const dt = Math.min(0.05, (timestamp - lastChemTs) / 1000);
+            lastChemTs = timestamp;
+
+            if (!modeChemPanel.classList.contains('hidden')) {
+                chemPhase += dt * 2.2;
+                const width = chemSimWrapper.clientWidth;
+                const height = chemSimWrapper.clientHeight;
+                const cx = width / 2;
+                const cy = height / 2 + 8;
+
+                chemSimCtx.clearRect(0, 0, width, height);
+
+                // Vòng quầng mô phỏng dung dịch vi lượng
+                const ringGrad = chemSimCtx.createRadialGradient(cx, cy, 20, cx, cy, Math.min(width, height) * 0.42);
+                ringGrad.addColorStop(0, 'rgba(168, 85, 247, 0.22)');
+                ringGrad.addColorStop(0.65, 'rgba(56, 189, 248, 0.08)');
+                ringGrad.addColorStop(1, 'rgba(7, 11, 20, 0)');
+                chemSimCtx.fillStyle = ringGrad;
+                chemSimCtx.fillRect(0, 0, width, height);
+
+                // Vẽ cấu trúc phân tử / ion mô phỏng theo môi trường chọn
+                if (currentChemEnv === 'organic') {
+                    // Vòng thơm Ar (lục giác) liên kết với nguyên tử At ở bên phải
+                    const hexR = 38;
+                    const hexCx = cx - 34;
+                    chemSimCtx.beginPath();
+                    for (let i = 0; i < 6; i++) {
+                        const a = (i * Math.PI) / 3;
+                        const px = hexCx + Math.cos(a) * hexR;
+                        const py = cy + Math.sin(a) * hexR;
+                        if (i === 0) chemSimCtx.moveTo(px, py);
+                        else chemSimCtx.lineTo(px, py);
+                    }
+                    chemSimCtx.closePath();
+                    chemSimCtx.strokeStyle = '#7dd3fc';
+                    chemSimCtx.lineWidth = 2.5;
+                    chemSimCtx.stroke();
+
+                    // Liên kết cộng hóa trị Ar — At
+                    const atX = hexCx + hexR + 46;
+                    chemSimCtx.beginPath();
+                    chemSimCtx.moveTo(hexCx + hexR, cy);
+                    chemSimCtx.lineTo(atX - 16, cy);
+                    chemSimCtx.strokeStyle = '#c084fc';
+                    chemSimCtx.lineWidth = 3;
+                    chemSimCtx.stroke();
+
+                    // Nguyên tử At
+                    chemSimCtx.beginPath();
+                    chemSimCtx.arc(atX, cy + Math.sin(chemPhase) * 3, 18, 0, Math.PI * 2);
+                    chemSimCtx.fillStyle = '#a855f7';
+                    chemSimCtx.fill();
+
+                    chemSimCtx.fillStyle = '#ffffff';
+                    chemSimCtx.font = 'bold 12px "JetBrains Mono", monospace';
+                    chemSimCtx.textAlign = 'center';
+                    chemSimCtx.textBaseline = 'middle';
+                    chemSimCtx.fillText('Ar', hexCx, cy);
+                    chemSimCtx.fillText('At', atX, cy + Math.sin(chemPhase) * 3);
+                } else {
+                    // Cụm ion At⁻ hoặc At⁺ / AtO₃⁻ dao động nhẹ trong môi trường vi lượng
+                    const offsetY = Math.sin(chemPhase) * 5;
+                    chemSimCtx.beginPath();
+                    chemSimCtx.arc(cx, cy + offsetY, 24, 0, Math.PI * 2);
+                    chemSimCtx.fillStyle = currentChemEnv === 'reduce' ? '#a855f7' : '#38bdf8';
+                    chemSimCtx.fill();
+
+                    chemSimCtx.fillStyle = currentChemEnv === 'reduce' ? '#ffffff' : '#070b14';
+                    chemSimCtx.font = 'bold 13px "JetBrains Mono", monospace';
+                    chemSimCtx.textAlign = 'center';
+                    chemSimCtx.textBaseline = 'middle';
+                    chemSimCtx.fillText(currentChemEnv === 'reduce' ? 'At⁻' : 'At⁺/AtO₃⁻', cx, cy + offsetY);
+
+                    // Các hạt phối tử / phân tử dung môi xung quanh
+                    for (let k = 0; k < 6; k++) {
+                        const ang = chemPhase * 0.6 + (k * Math.PI) / 3;
+                        const px = cx + Math.cos(ang) * 72;
+                        const py = cy + Math.sin(ang) * 72;
+                        chemSimCtx.beginPath();
+                        chemSimCtx.arc(px, py, 5, 0, Math.PI * 2);
+                        chemSimCtx.fillStyle = 'rgba(192, 132, 252, 0.55)';
+                        chemSimCtx.fill();
+                    }
+                }
+            }
+
+            requestAnimationFrame(drawChemSimulation);
+        }
+
+        // Xử lý thay đổi kích thước màn hình cho mọi Canvas
+        window.addEventListener('resize', () => {
+            resizeAtomCanvas();
+            resizeDecaySimCanvas();
+            resizeChemSimCanvas();
+        });
+
+        // Khởi chạy toàn bộ trang web sau khi tải hoàn tất
+        window.onload = function () {
+            renderShellGrid();
+            updateNuclearStateUI('initial');
+            resizeAtomCanvas();
+            resizeDecaySimCanvas();
+            resizeChemSimCanvas();
+            updateDecaySimulation();
+            requestAnimationFrame(drawAtom);
+            requestAnimationFrame(drawChemSimulation);
+        };
+    </script>
+</body>
+</html>
